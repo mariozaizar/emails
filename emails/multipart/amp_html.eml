@@ -1,4 +1,4 @@
-Delivered-To: mariozaizar@gmail.com
+Delivered-To: jane.doe@example.com
 Received: by 2002:a37:8ec2:0:0:0:0:0 with SMTP id q185csp117481qkd;
         Thu, 23 Apr 2020 15:46:06 -0700 (PDT)
 X-Received: by 2002:a05:6602:1da:: with SMTP id w26mr5973466iot.191.1587681966278;
@@ -23,18 +23,18 @@ ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc
          52Ow==
 ARC-Authentication-Results: i=1; mx.google.com;
        dkim=pass header.i=@gmail.dev header.s=google header.b=QvUbJJpM;
-       spf=pass (google.com: domain of 3rrqixhcbagyhcreqmg-qemp-tpeckvsyrhettmh.ksskpiywivgsrxirx.gsq@m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3rRqiXhcbAGYHcREQMG-QEMP-TPEcKVSYRHETTMH.KSSKPIYWIVGSRXIRX.GSQ@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+       spf=pass (google.com: domain of bounce-001@bounces.example.com designates 198.51.100.69 as permitted sender) smtp.mailfrom=bounce-001@bounces.example.com;
        dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=gmail.dev
-Return-Path: <3rRqiXhcbAGYHcREQMG-QEMP-TPEcKVSYRHETTMH.KSSKPIYWIVGSRXIRX.GSQ@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com>
-Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+Return-Path: <bounce-001@bounces.example.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [198.51.100.69])
         by mx.google.com with SMTPS id d11sor2360135jac.7.2020.04.23.15.46.06
-        for <mariozaizar@gmail.com>
+        for <jane.doe@example.com>
         (Google Transport Security);
         Thu, 23 Apr 2020 15:46:06 -0700 (PDT)
-Received-SPF: pass (google.com: domain of 3rrqixhcbagyhcreqmg-qemp-tpeckvsyrhettmh.ksskpiywivgsrxirx.gsq@m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Received-SPF: pass (google.com: domain of bounce-001@bounces.example.com designates 198.51.100.69 as permitted sender) client-ip=198.51.100.69;
 Authentication-Results: mx.google.com;
        dkim=pass header.i=@gmail.dev header.s=google header.b=QvUbJJpM;
-       spf=pass (google.com: domain of 3rrqixhcbagyhcreqmg-qemp-tpeckvsyrhettmh.ksskpiywivgsrxirx.gsq@m3kw2wvrgufz5godrsrytgd7.apphosting.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3rRqiXhcbAGYHcREQMG-QEMP-TPEcKVSYRHETTMH.KSSKPIYWIVGSRXIRX.GSQ@M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+       spf=pass (google.com: domain of bounce-001@bounces.example.com designates 198.51.100.69 as permitted sender) smtp.mailfrom=bounce-001@bounces.example.com;
        dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=gmail.dev
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.dev; s=google;
@@ -70,7 +70,7 @@ X-Google-Appengine-App-Id-Alias: dynamic-mail-playground
 Message-ID: <00000000000097332c05a3fd03eb@google.com>
 Subject: Hello, AMP4EMAIL world
 From: amp@gmail.dev
-To: mariozaizar@gmail.com
+To: jane.doe@example.com
 Content-Type: multipart/alternative; boundary="00000000000097330e05a3fd03e8"
 
 --00000000000097330e05a3fd03e8

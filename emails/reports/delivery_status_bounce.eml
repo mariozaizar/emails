@@ -1,4 +1,4 @@
-Delivered-To: mariozaizar@example.com
+Delivered-To: jane.doe@example.com
 Received: by 10.176.85.94 with SMTP id u30csp1521806uaa;
         Mon, 20 Mar 2017 15:36:51 -0700 (PDT)
 X-Received: by 10.31.61.194 with SMTP id k185mr11265961vka.141.1490049411158;
@@ -6,7 +6,7 @@ X-Received: by 10.31.61.194 with SMTP id k185mr11265961vka.141.1490049411158;
 Return-Path: <>
 Received: from mail-ua0-x245.google.com (mail-ua0-x245.google.com. [2607:f8b0:400c:c08::245])
         by mx.google.com with ESMTPS id y15si6196293uay.51.2017.03.20.15.36.51
-        for <mariozaizar@example.com>
+        for <jane.doe@example.com>
         (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
         Mon, 20 Mar 2017 15:36:51 -0700 (PDT)
 Received-SPF: pass (google.com: best guess record for domain of postmaster@mail-ua0-x245.google.com designates 2607:f8b0:400c:c08::245 as permitted sender) client-ip=2607:f8b0:400c:c08::245;
@@ -15,7 +15,7 @@ Authentication-Results: mx.google.com;
        spf=pass (google.com: best guess record for domain of postmaster@mail-ua0-x245.google.com designates 2607:f8b0:400c:c08::245 as permitted sender) smtp.helo=mail-ua0-x245.google.com;
        dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=googlemail.com
 Received: by mail-ua0-x245.google.com with SMTP id 62so39403699uas.1
-        for <mariozaizar@example.com>; Mon, 20 Mar 2017 15:36:51 -0700 (PDT)
+        for <jane.doe@example.com>; Mon, 20 Mar 2017 15:36:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=googlemail.com; s=20161025;
         h=from:to:auto-submitted:subject:references:in-reply-to:message-id
@@ -46,7 +46,7 @@ Return-Path: <>
 Received: by 10.31.230.198 with SMTP id d189mr14750509vkh.138; Mon, 20 Mar
  2017 15:36:51 -0700 (PDT)
 From: Mail Delivery Subsystem <mailer-daemon@googlemail.com>
-To: mariozaizar@example.com
+To: jane.doe@example.com
 Auto-Submitted: auto-replied
 Subject: Delivery Status Notification (Failure)
 References: <CACGNpndTPhN+yA7=H2QjN2EDWM1xvR3cq9BducOxY+1afje2nA@mail.example.com>
@@ -197,7 +197,7 @@ X-Received: by 10.31.230.198 with SMTP id d189mr13486132vkh.138.1490049410715;
  Mon, 20 Mar 2017 15:36:50 -0700 (PDT)
 Received: from 1058052472880 named unknown by gmailapi.google.com with
  HTTPREST; Mon, 20 Mar 2017 18:36:50 -0400
-From: Mario Zaizar <mariozaizar@example.com>
+From: Jane Doe <jane.doe@example.com>
 X-Mailer: Airmail (419)
 MIME-Version: 1.0
 Date: Mon, 20 Mar 2017 18:36:50 -0400
@@ -211,7 +211,7 @@ Content-Type: text/plain; charset=UTF-8
 
 Original email sent to a bounce address
 
--Mario
+-Jane
 
 --94eb2c092b64d2d836054b3129ac
 Content-Type: text/html; charset=UTF-8
@@ -222,7 +222,7 @@ Content-Transfer-Encoding: quoted-printable
 yle=3D"font-family:Helvetica,Arial;font-size:13px;color:rgba(0,0,0,1.0);mar=
 gin:0px;line-height:auto">Original email sent to a bounce address</div><br>=
 <div id=3D"bloop_sign_1490049350653238016" class=3D"bloop_sign"><div style=
-=3D"font-family:helvetica,arial;font-size:13px">-Mario</div></div></body></=
+=3D"font-family:helvetica,arial;font-size:13px">-Jane</div></div></body></=
 html>
 
 --94eb2c092b64d2d836054b3129ac--

@@ -1,0 +1,29 @@
+name: New fixture request
+description: Suggest a new .eml test fixture to cover an RFC feature or edge case
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: What email pattern or RFC feature should this fixture cover?
+      description: Describe the MIME structure, header format, encoding, or edge case.
+      placeholder: e.g. S/MIME signed message (multipart/signed) or RFC 6532 UTF-8 headers.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sanitized .eml sample (optional)
+      description: Paste a minimal, sanitized `.eml` example (remove any private data).
+      render: email
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Consumer repos & RFC references
+      description: Which downstream consumer(s) need this fixture, and which RFCs apply?
+    validations:
+      required: false

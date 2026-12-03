@@ -1,0 +1,255 @@
+{
+  "version": "1.0.0",
+  "directory": "emails",
+  "categories": [
+    "attachments",
+    "basic",
+    "encodings",
+    "formats",
+    "headers",
+    "multipart",
+    "reports"
+  ],
+  "fixtures": [
+    {
+      "id": "addresses",
+      "category": "headers",
+      "path": "emails/headers/addresses.eml",
+      "description": "Plain text email exercising bare and bracketed IPv4 and IPv6 addresses across headers and body.",
+      "tags": ["single-part", "plain", "ipv4", "ipv6", "received", "spf"],
+      "rfcs": ["RFC 5322", "RFC 5321", "RFC 4291"]
+    },
+    {
+      "id": "amp_html",
+      "category": "multipart",
+      "path": "emails/multipart/amp_html.eml",
+      "description": "AMP for Email multipart/alternative message containing text/plain, text/x-amp-html, text/html, and ARC headers.",
+      "tags": ["multipart", "alternative", "amp", "html", "quoted-printable", "arc", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2046", "RFC 8617"]
+    },
+    {
+      "id": "base64_attachment",
+      "category": "attachments",
+      "path": "emails/attachments/base64_attachment.eml",
+      "description": "Multipart/mixed message with a realistic multi-line Base64 PNG binary attachment for attachment export verification.",
+      "tags": ["multipart", "mixed", "attachment", "base64", "image", "png"],
+      "rfcs": ["RFC 2045", "RFC 2046", "RFC 2183"]
+    },
+    {
+      "id": "base64_decode",
+      "category": "encodings",
+      "path": "emails/encodings/base64_decode.eml",
+      "description": "Multipart/mixed email containing single-line and multi-line Base64 payloads for decoding verification.",
+      "tags": ["multipart", "mixed", "base64", "utf-8"],
+      "rfcs": ["RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "base64_text",
+      "category": "encodings",
+      "path": "emails/encodings/base64_text.eml",
+      "description": "Multipart alternative UTF-8 email with base64-encoded plain text and HTML parts.",
+      "tags": ["multipart", "alternative", "base64", "html", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "basic_mime",
+      "category": "basic",
+      "path": "emails/basic/basic_mime.eml",
+      "description": "Basic MIME 1.0 multipart/mixed message with plain text, HTML, and a base64 application/octet-stream attachment.",
+      "tags": ["multipart", "mixed", "html", "attachment", "base64"],
+      "rfcs": ["RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "basic_multipart",
+      "category": "multipart",
+      "path": "emails/multipart/basic_multipart.eml",
+      "description": "Nested multipart/mixed, multipart/related, and multipart/alternative message with ISO-8859-1 quoted-printable parts, inline GIFs, and an attachment.",
+      "tags": ["multipart", "mixed", "related", "alternative", "nested", "iso-8859-1", "quoted-printable", "attachment", "base64"],
+      "rfcs": ["RFC 2045", "RFC 2046", "RFC 2387"]
+    },
+    {
+      "id": "code_folding",
+      "category": "headers",
+      "path": "emails/headers/code_folding.eml",
+      "description": "Multipart email with folded Received and DKIM-Signature headers and multiple sections for editor code folding verification.",
+      "tags": ["multipart", "folded-headers", "received", "dkim", "code-folding"],
+      "rfcs": ["RFC 5322", "RFC 6376"]
+    },
+    {
+      "id": "delivery_status_bounce",
+      "category": "reports",
+      "path": "emails/reports/delivery_status_bounce.eml",
+      "description": "Delivery status notification (bounce) using multipart/report with message/delivery-status and an embedded message/rfc822 original message.",
+      "tags": ["multipart", "report", "bounce", "delivery-status", "message-rfc822", "nested", "dkim", "dmarc"],
+      "rfcs": ["RFC 3464", "RFC 6522", "RFC 5322"]
+    },
+    {
+      "id": "encoded_words_charsets",
+      "category": "encodings",
+      "path": "emails/encodings/encoded_words_charsets.eml",
+      "description": "Single-part email exercising RFC 2047 encoded-words across UTF-8, GB2312, Shift_JIS, KOI8-R, windows-1252, US-ASCII, and RFC 2231 language tags.",
+      "tags": ["single-part", "encoded-words", "charsets", "utf-8", "gb2312", "shift-jis", "koi8-r", "windows-1252"],
+      "rfcs": ["RFC 2047", "RFC 2231"]
+    },
+    {
+      "id": "encoded_words_subject",
+      "category": "encodings",
+      "path": "emails/encodings/encoded_words_subject.eml",
+      "description": "Email demonstrating RFC 2047 quoted-printable encoded-words mixed with plain text in the Subject header.",
+      "tags": ["single-part", "encoded-words", "quoted-printable", "utf-8"],
+      "rfcs": ["RFC 2047", "RFC 5322"]
+    },
+    {
+      "id": "encoded_words_subject_folded",
+      "category": "encodings",
+      "path": "emails/encodings/encoded_words_subject_folded.eml",
+      "description": "Email demonstrating a multi-line folded Subject header combining Base64 and Quoted-Printable RFC 2047 encoded-words.",
+      "tags": ["single-part", "encoded-words", "folded-headers", "base64", "quoted-printable", "utf-8"],
+      "rfcs": ["RFC 2047", "RFC 5322"]
+    },
+    {
+      "id": "image_formats",
+      "category": "attachments",
+      "path": "emails/attachments/image_formats.eml",
+      "description": "Multipart/mixed email with inline Base64 image attachments in PNG, JPEG, GIF, WebP, and BMP formats.",
+      "tags": ["multipart", "mixed", "image", "base64", "png", "jpeg", "gif", "webp", "bmp"],
+      "rfcs": ["RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "mailbox_archive",
+      "category": "formats",
+      "path": "emails/formats/mailbox_archive.mbx",
+      "description": "RFC 4155 .mbx mailbox archive containing two threaded messages with From envelope separators, >From body escaping, and Status/X-UID headers.",
+      "tags": ["mbx", "mbox", "mailbox", "multipart", "alternative", "threading"],
+      "rfcs": ["RFC 4155", "RFC 5322", "RFC 2046"]
+    },
+    {
+      "id": "mozilla_mailbox",
+      "category": "formats",
+      "path": "emails/formats/mozilla_mailbox.mboxz",
+      "description": "Multi-message .mboxz mailbox archive with X-Mozilla-Status headers, From envelope separators, RFC 2047 encoded Subject, and quoted-printable HTML.",
+      "tags": ["mboxz", "mbox", "mailbox", "multipart", "alternative", "encoded-words", "quoted-printable", "html"],
+      "rfcs": ["RFC 4155", "RFC 2047", "RFC 5322"]
+    },
+    {
+      "id": "multipart_7bit_ascii",
+      "category": "multipart",
+      "path": "emails/multipart/multipart_7bit_ascii.eml",
+      "description": "Multipart alternative email using 7bit ASCII transfer encoding with SPF, DKIM, and DomainKey headers.",
+      "tags": ["multipart", "alternative", "7bit", "html", "dkim", "spf"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "multipart_8bit_folded_headers",
+      "category": "multipart",
+      "path": "emails/multipart/multipart_8bit_folded_headers.eml",
+      "description": "Multipart alternative 8bit UTF-8 HTML email with folded headers, lowercase Content-type, and whitespace around charset parameter.",
+      "tags": ["multipart", "alternative", "8bit", "html", "utf-8", "folded-headers"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "multipart_8bit_html",
+      "category": "multipart",
+      "path": "emails/multipart/multipart_8bit_html.eml",
+      "description": "Multipart alternative plain text and HTML email using 8bit transfer encoding with DKIM and SPF headers.",
+      "tags": ["multipart", "alternative", "8bit", "html", "dkim", "spf"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "nested_multipart",
+      "category": "multipart",
+      "path": "emails/multipart/nested_multipart.eml",
+      "description": "Nested multipart/mixed -> multipart/related -> multipart/alternative message for multi-level MIME boundary verification.",
+      "tags": ["multipart", "mixed", "related", "alternative", "nested"],
+      "rfcs": ["RFC 2046", "RFC 2387"]
+    },
+    {
+      "id": "non_multipart_html",
+      "category": "basic",
+      "path": "emails/basic/non_multipart_html.eml",
+      "description": "Non-multipart 8bit UTF-8 HTML email starting with an HTML comment and <div> rather than <html> or <!DOCTYPE>.",
+      "tags": ["single-part", "html", "8bit", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2045"]
+    },
+    {
+      "id": "non_multipart_image",
+      "category": "basic",
+      "path": "emails/basic/non_multipart_image.eml",
+      "description": "Non-multipart single-part image/png email encoded in Base64.",
+      "tags": ["single-part", "image", "png", "base64"],
+      "rfcs": ["RFC 2045"]
+    },
+    {
+      "id": "non_multipart_plain",
+      "category": "basic",
+      "path": "emails/basic/non_multipart_plain.eml",
+      "description": "Non-multipart text/plain email containing raw HTML markup to verify HTML is not highlighted in plain text bodies.",
+      "tags": ["single-part", "plain", "quoted-printable", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2045"]
+    },
+    {
+      "id": "non_multipart_qp_html",
+      "category": "basic",
+      "path": "emails/basic/non_multipart_qp_html.eml",
+      "description": "Single-part quoted-printable UTF-8 HTML email without multipart boundaries.",
+      "tags": ["single-part", "html", "quoted-printable", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2045"]
+    },
+    {
+      "id": "quoted_printable_decode",
+      "category": "encodings",
+      "path": "emails/encodings/quoted_printable_decode.eml",
+      "description": "Multipart/alternative UTF-8 email with 76-character soft line breaks and RFC 2045 quoted-printable sequences.",
+      "tags": ["multipart", "alternative", "quoted-printable", "encoded-words", "utf-8"],
+      "rfcs": ["RFC 2045", "RFC 2047"]
+    },
+    {
+      "id": "quoted_printable_html",
+      "category": "encodings",
+      "path": "emails/encodings/quoted_printable_html.eml",
+      "description": "Multipart/alternative email with quoted-printable plain text and quoted-printable HTML parts.",
+      "tags": ["multipart", "alternative", "quoted-printable", "html", "utf-8"],
+      "rfcs": ["RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "received_headers",
+      "category": "headers",
+      "path": "emails/headers/received_headers.eml",
+      "description": "Email containing diverse SMTP Received headers (IPv4, IPv6, ESMTPS, TLS ciphers, Postfix, Google, Microsoft Outlook).",
+      "tags": ["received", "spf", "ipv4", "ipv6", "folded-headers"],
+      "rfcs": ["RFC 5321", "RFC 5322"]
+    },
+    {
+      "id": "rfc5322_message",
+      "category": "formats",
+      "path": "emails/formats/rfc5322_message.msg",
+      "description": "Plain-text RFC 5322 .msg email message with DKIM-Signature, List-Id, and multipart/alternative plain text and quoted-printable HTML parts.",
+      "tags": ["msg", "multipart", "alternative", "quoted-printable", "html", "dkim"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "text_attachments",
+      "category": "attachments",
+      "path": "emails/attachments/text_attachments.eml",
+      "description": "Multipart/mixed email testing embedded payload routing for message/rfc822, text/calendar, and text/x-diff attachments.",
+      "tags": ["multipart", "mixed", "attachment", "message-rfc822", "calendar", "diff"],
+      "rfcs": ["RFC 2046", "RFC 5545"]
+    },
+    {
+      "id": "unix_mailbox",
+      "category": "formats",
+      "path": "emails/formats/unix_mailbox.mbox",
+      "description": "Standard RFC 4155 .mbox Unix mailbox archive containing a two-message incident thread and a Base64 CSV attachment.",
+      "tags": ["mbox", "mailbox", "multipart", "mixed", "attachment", "base64", "threading"],
+      "rfcs": ["RFC 4155", "RFC 5322", "RFC 2046"]
+    },
+    {
+      "id": "windows_1251",
+      "category": "encodings",
+      "path": "emails/encodings/windows_1251.eml",
+      "description": "Multipart alternative Cyrillic email using windows-1251 charset, quoted-printable body, and RFC 2047 encoded Subject.",
+      "tags": ["multipart", "alternative", "windows-1251", "encoded-words", "quoted-printable", "cyrillic"],
+      "rfcs": ["RFC 2047", "RFC 5322"]
+    }
+  ]
+}

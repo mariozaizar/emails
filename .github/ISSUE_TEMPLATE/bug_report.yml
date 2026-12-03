@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a malformed fixture, manifest mismatch, or tooling bug
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        **Security vulnerabilities or exposed PII** should not be reported here — please use [GitHub Private Vulnerability Reporting](https://github.com/mariozaizar/emails/security/advisories/new) instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the issue and what you expected instead.
+      placeholder: e.g. emails/example.eml has broken MIME boundaries, or manifest.json tags are inaccurate.
+    validations:
+      required: true
+
+  - type: input
+    id: files
+    attributes:
+      label: Affected fixture(s) or file(s)
+      placeholder: e.g. emails/encoded_words.eml, manifest.json
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Consumer repo affected, RFC references, or extra notes.
+    validations:
+      required: false

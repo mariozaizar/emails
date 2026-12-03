@@ -1,0 +1,163 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release (e.g. 1.0.0 or v1.0.0)'
+        required: true
+        type: string
+  push:
+    branches:
+      - master
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Determine version and tag
+        id: vars
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+        run: |
+          SKIP="false"
+
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            CLEAN_VERSION="${INPUT_VERSION#v}"
+            TAG="v${CLEAN_VERSION}"
+          elif [ "$GITHUB_EVENT_NAME" = "push" ] && [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF_NAME}"
+            CLEAN_VERSION="${TAG#v}"
+          else
+            # Triggered by push to master: inspect CHANGELOG.md for newest release
+            CLEAN_VERSION=$(node -e '
+              const fs = require("fs");
+              try {
+                const content = fs.readFileSync("CHANGELOG.md", "utf8");
+                const match = content.match(/^## \[([0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?)\]/m);
+                process.stdout.write(match ? match[1] : "");
+              } catch {
+                process.stdout.write("");
+              }
+            ')
+
+            if [ -z "$CLEAN_VERSION" ]; then
+              echo "No valid release version found in CHANGELOG.md. Skipping."
+              SKIP="true"
+            else
+              TAG="v${CLEAN_VERSION}"
+              if git rev-parse "$TAG" >/dev/null 2>&1; then
+                echo "Tag $TAG already exists. Skipping automated release."
+                SKIP="true"
+              else
+                echo "New untagged release version found: $CLEAN_VERSION ($TAG)"
+              fi
+            fi
+          fi
+
+          if [ "$SKIP" != "true" ]; then
+            if ! [[ "$CLEAN_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "::error::Invalid version format: $CLEAN_VERSION. Expected SemVer format (e.g., 1.0.0)."
+              exit 1
+            fi
+          fi
+
+          echo "skip=${SKIP}" >> "$GITHUB_OUTPUT"
+          echo "version=${CLEAN_VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+
+      - name: Validate manifest, package version, and fixtures
+        if: steps.vars.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.vars.outputs.version }}
+        run: |
+          npm run validate
+          MANIFEST_VERSION="$(node -p "require('./manifest.json').version")"
+          if [ "$VERSION" != "$MANIFEST_VERSION" ]; then
+            echo "::error::Release version ($VERSION) does not match manifest.json ($MANIFEST_VERSION)"
+            exit 1
+          fi
+
+      - name: Extract release notes from CHANGELOG.md
+        if: steps.vars.outputs.skip != 'true'
+        env:
+          VERSION: ${{ steps.vars.outputs.version }}
+          TAG: ${{ steps.vars.outputs.tag }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const version = process.env.VERSION;
+            const tag = process.env.TAG;
+            const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            let notes = "";
+            if (fs.existsSync("CHANGELOG.md")) {
+              const content = fs.readFileSync("CHANGELOG.md", "utf8");
+              const re = new RegExp(`(?:^|\\n)## \\[${escaped}\\](?: - [^\\n]+)?\\n([\\s\\S]*?)(?=\\n## \\[|\\n\\[${escaped}\\]:|\\n\\[Unreleased\\]:|$)`);
+              const match = content.match(re);
+              if (match) notes = match[1].trim();
+            }
+            if (!notes) notes = `Release ${tag}`;
+            fs.writeFileSync("RELEASE_NOTES.md", notes + "\n", "utf8");
+          '
+
+      - name: Package release archive and checksums
+        if: steps.vars.outputs.skip != 'true'
+        env:
+          TAG: ${{ steps.vars.outputs.tag }}
+        run: |
+          ARCHIVE="emails-${TAG}.tar.gz"
+          tar -czf "$ARCHIVE" emails/ manifest.json LICENSE.md README.md
+          sha256sum "$ARCHIVE" > SHA256SUMS.txt
+
+      - name: Create Git tag (if not pushing a tag)
+        if: steps.vars.outputs.skip != 'true' && !startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG: ${{ steps.vars.outputs.tag }}
+        run: |
+          if git rev-parse "$TAG" >/dev/null 2>&1; then
+            echo "Tag $TAG already exists locally or remotely."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$TAG" -m "Release $TAG"
+            git push origin "$TAG"
+          fi
+
+      - name: Publish GitHub Release
+        if: steps.vars.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.vars.outputs.tag }}
+        run: |
+          ARCHIVE="emails-${TAG}.tar.gz"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists. Updating notes and assets..."
+            gh release edit "$TAG" --notes-file RELEASE_NOTES.md
+            gh release upload "$TAG" "$ARCHIVE" SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" \
+              "$ARCHIVE" \
+              SHA256SUMS.txt \
+              --title "$TAG" \
+              --notes-file RELEASE_NOTES.md
+          fi
