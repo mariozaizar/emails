@@ -1,0 +1,30 @@
+{
+  "name": "@mariozaizar/emails",
+  "version": "1.0.0",
+  "description": "Centralized .eml email test fixtures for syntax highlighters, parsers, and email tooling.",
+  "main": "index.js",
+  "files": [
+    "emails/",
+    "manifest.json",
+    "index.js",
+    "LICENSE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node scripts/validate.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mariozaizar/emails.git"
+  },
+  "keywords": [
+    "email",
+    "eml",
+    "mime",
+    "rfc5322",
+    "fixtures",
+    "test-fixtures"
+  ],
+  "author": "Mario Zaizar",
+  "license": "MIT"
+}

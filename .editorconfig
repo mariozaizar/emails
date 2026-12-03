@@ -1,0 +1,23 @@
+# EditorConfig is awesome: https://EditorConfig.org
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{js,json,yaml,yml}]
+indent_style = space
+indent_size = 2
+
+[*.md]
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = false
+
+# Email test fixtures (preserve exact raw boundaries and CRLF/LF newlines)
+[*.{eml,msg,mbx,mbox,mboxz}]
+insert_final_newline = false
+trim_trailing_whitespace = false

@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-02
+
+Initial versioned release of `mariozaizar/emails` as a centralized, sanitized email fixture corpus shared across syntax highlighters and parsers ([#1](https://github.com/mariozaizar/emails/pull/1)).
+
+### Added
+- **Categorized Multi-Format Fixture Corpus**: Consolidated and deduplicated 30 fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) organized by category under `emails/`.
+- **Manifest & Node.js Helpers**: Added `manifest.json`, `package.json`, and zero-dependency `index.js` helpers to query fixtures by ID, tag, category, or extension.
+- **Validation & Automated Releases**: Added `scripts/validate.js` and GitHub Actions workflows for PR validation and automated SemVer GitHub Releases (with tarball and checksums) on merge to `master`.
+- **Documentation & Governance**: Added consumer usage guides, contributing/release/security/accessibility/agent docs, issue & PR templates, and a repository social preview banner.
+
+### Changed
+- Moved fixtures from `eml/` to `emails/` with consistent `snake_case` filenames and `.gitattributes` rules to preserve raw line endings.
+- Sanitized all legacy fixtures to remove personal emails, real names, and tracking/unsubscribe tokens.
+
+### Removed
+- Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
+
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/mariozaizar/emails/releases/tag/v1.0.0

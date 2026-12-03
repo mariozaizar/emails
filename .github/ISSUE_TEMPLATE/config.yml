@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security or privacy issue
+    url: https://github.com/mariozaizar/emails/security/advisories/new
+    about: Please report exposed PII or security issues privately through GitHub Security Advisories instead of public issues.
+  - name: Contributing Guide
+    url: https://github.com/mariozaizar/emails/blob/master/CONTRIBUTING.md
+    about: Guidelines for sanitizing and adding new .eml fixtures.

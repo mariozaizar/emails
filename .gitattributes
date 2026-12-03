@@ -1,0 +1,6 @@
+# Preserve raw bytes and RFC 5322/4155 line endings in email fixtures
+*.eml -text
+*.msg -text
+*.mbx -text
+*.mbox -text
+*.mboxz -text
