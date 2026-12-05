@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-04
+
+### Added
+- **CJK Encoded-Words Fixture (`emails/encodings/encoded_words_cjk.eml`)**: Added a multipart/alternative fixture with a Base64 UTF-8 encoded-word display name, a `Subject` folded across three Base64 encoded-words, and Quoted-Printable UTF-8 Chinese `text/plain` and `text/html` parts with soft line breaks. Adapted from `language-eml`'s legacy `spec/fixtures/encoded_words.eml`, with its original spam content replaced by benign synthetic text ([#3](https://github.com/mariozaizar/emails/pull/3)).
+
 ## [1.0.0] - 2026-12-02
 
 Initial versioned release of `mariozaizar/emails` as a centralized, sanitized email fixture corpus shared across syntax highlighters and parsers ([#1](https://github.com/mariozaizar/emails/pull/1)).
@@ -24,5 +29,6 @@ Initial versioned release of `mariozaizar/emails` as a centralized, sanitized em
 ### Removed
 - Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
 
-[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/mariozaizar/emails/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mariozaizar/emails/releases/tag/v1.0.0

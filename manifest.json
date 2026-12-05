@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "directory": "emails",
   "categories": [
     "attachments",
@@ -90,6 +90,14 @@
       "description": "Single-part email exercising RFC 2047 encoded-words across UTF-8, GB2312, Shift_JIS, KOI8-R, windows-1252, US-ASCII, and RFC 2231 language tags.",
       "tags": ["single-part", "encoded-words", "charsets", "utf-8", "gb2312", "shift-jis", "koi8-r", "windows-1252"],
       "rfcs": ["RFC 2047", "RFC 2231"]
+    },
+    {
+      "id": "encoded_words_cjk",
+      "category": "encodings",
+      "path": "emails/encodings/encoded_words_cjk.eml",
+      "description": "Multipart/alternative email with a Base64 UTF-8 encoded-word display name, a Subject folded across three Base64 encoded-words, and Quoted-Printable UTF-8 CJK (Chinese) text/plain and text/html parts with soft line breaks.",
+      "tags": ["multipart", "alternative", "encoded-words", "folded-headers", "base64", "quoted-printable", "html", "utf-8", "cjk"],
+      "rfcs": ["RFC 2045", "RFC 2046", "RFC 2047", "RFC 5322"]
     },
     {
       "id": "encoded_words_subject",
