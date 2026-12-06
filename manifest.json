@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "directory": "emails",
   "categories": [
     "attachments",
@@ -234,6 +234,14 @@
       "description": "Plain-text RFC 5322 .msg email message with DKIM-Signature, List-Id, and multipart/alternative plain text and quoted-printable HTML parts.",
       "tags": ["msg", "multipart", "alternative", "quoted-printable", "html", "dkim"],
       "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046"]
+    },
+    {
+      "id": "structured_data_attachments",
+      "category": "attachments",
+      "path": "emails/attachments/structured_data_attachments.eml",
+      "description": "Multipart/mixed email testing structured data MIME attachments: plain application/xml, plain application/json, and Base64-encoded image/svg+xml.",
+      "tags": ["multipart", "mixed", "attachment", "xml", "json", "svg", "base64", "utf-8"],
+      "rfcs": ["RFC 2045", "RFC 2046", "RFC 7303", "RFC 8259"]
     },
     {
       "id": "text_attachments",

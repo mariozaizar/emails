@@ -5,12 +5,13 @@
 
 Centralized, sanitized `.eml` email fixtures by [@mariozaizar](https://about.me/mariozaizar), maintained as a single source of truth for email syntax highlighters, parsers, and tooling.
 
-All 30 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
+All 32 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
 
 ## Consumers
 
 This fixture corpus is shared across the following email syntax packages (and designed to support additional editors and parsers in the future):
 
+- [**zed-email**](https://github.com/mariozaizar/zed-email) — Email (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) Tree-sitter grammar and extension for Zed.
 - [**email.sublime-syntax**](https://github.com/mariozaizar/email.sublime-syntax) — Email (`.eml`) syntax highlighting and inspection toolkit for Sublime Text 4 and `bat`.
 - [**eml-tmLanguage**](https://github.com/mariozaizar/eml-tmLanguage) — TextMate grammar (`.tmLanguage`) for `.eml` files (Sublime Text, TextMate, VS Code, and compatible editors).
 - [**language-eml**](https://github.com/mariozaizar/language-eml) — Email (`.eml`) language grammar and viewer package for Pulsar / Atom.
@@ -19,7 +20,7 @@ This fixture corpus is shared across the following email syntax packages (and de
 
 ```text
 emails/
-├── attachments/  # Binary & embedded text attachments (PNG, JPEG, GIF, WebP, BMP, calendar, diff, message/rfc822)
+├── attachments/  # Binary & embedded text attachments (PNG, JPEG, GIF, WebP, BMP, SVG, XML, JSON, calendar, diff, message/rfc822)
 ├── basic/        # Basic MIME & single-part plain, HTML, quoted-printable HTML, and image emails
 ├── encodings/    # Base64, Quoted-Printable, RFC 2047 encoded-words, and non-UTF-8 charsets (windows-1251, etc.)
 ├── formats/      # Additional email & mailbox formats (.msg, .mbx, .mbox, .mboxz)
