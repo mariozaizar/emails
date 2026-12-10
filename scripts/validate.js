@@ -23,6 +23,68 @@ function walkEmailFiles(dir, out = []) {
   return out;
 }
 
+function validateReceivedTimestamps(relPath, absPath) {
+  const raw = fs.readFileSync(absPath, 'utf8');
+  const isMbox = /\.(mbox|mbx|mboxz)$/i.test(relPath);
+  const messages = isMbox ? raw.split(/\r?\n(?=From \S)/) : [raw];
+
+  messages.forEach((msg, msgIdx) => {
+    const sep = msg.includes('\r\n\r\n') ? '\r\n\r\n' : '\n\n';
+    const headerBlock = msg.split(sep)[0];
+    const unfolded = [];
+    for (const line of headerBlock.split(/\r?\n/)) {
+      if (/^[ \t]/.test(line) && unfolded.length > 0) {
+        unfolded[unfolded.length - 1] += ' ' + line.trim();
+      } else {
+        unfolded.push(line);
+      }
+    }
+
+    const label = isMbox ? `${relPath} [message ${msgIdx + 1}]` : relPath;
+    const recHeaders = unfolded.filter((h) => /^(X-)?Received:/i.test(h));
+    if (recHeaders.length === 0) return;
+
+    const parsed = [];
+    recHeaders.forEach((hdr, i) => {
+      const semiIdx = hdr.lastIndexOf(';');
+      if (semiIdx === -1) {
+        errors.push(`${label}: Received header #${i + 1} is missing a trailing timestamp`);
+        return;
+      }
+      const dateStr = hdr.slice(semiIdx + 1).trim();
+      const ms = Date.parse(dateStr);
+      if (Number.isNaN(ms)) {
+        errors.push(`${label}: Received header #${i + 1} has an unparseable timestamp "${dateStr}"`);
+        return;
+      }
+      parsed.push({ index: i + 1, dateStr, ms });
+    });
+
+    for (let i = 0; i < parsed.length - 1; i++) {
+      const newer = parsed[i];
+      const older = parsed[i + 1];
+      if (newer.ms < older.ms) {
+        const diffSec = (newer.ms - older.ms) / 1000;
+        errors.push(
+          `${label}: Received header #${newer.index} (${newer.dateStr}) is earlier than #${older.index} (${older.dateStr}) by ${diffSec}s`
+        );
+      }
+    }
+
+    const dateHdr = unfolded.find((h) => /^Date:/i.test(h));
+    if (dateHdr && parsed.length > 0) {
+      const dateMs = Date.parse(dateHdr.replace(/^Date:\s*/i, '').trim());
+      const earliestRec = parsed[parsed.length - 1];
+      if (!Number.isNaN(dateMs) && earliestRec.ms < dateMs) {
+        const diffSec = (earliestRec.ms - dateMs) / 1000;
+        errors.push(
+          `${label}: Earliest Received timestamp (${earliestRec.dateStr}) precedes Date header by ${diffSec}s`
+        );
+      }
+    }
+  });
+}
+
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
 
@@ -81,7 +143,10 @@ for (const fixture of manifest.fixtures || []) {
   const stats = fs.statSync(absPath);
   if (stats.size === 0) {
     errors.push(`Fixture file is empty: ${fixture.path}`);
+    continue;
   }
+
+  validateReceivedTimestamps(fixture.path, absPath);
 }
 
 if (fs.existsSync(emailsDir)) {

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-10
+
+### Changed
+- **Realistic & Chronological `Received` Header Timestamps** ([#6](https://github.com/mariozaizar/emails/pull/6)):
+  - **`emails/headers/received_headers.eml`**: Fixed the `-8 hour` UTC/PST timezone mismatch on hop 2 (`12:30:10 +0000` -> `20:30:02 +0000`) and adjusted subsequent hops (`12:30:06 -0800`, `12:30:08 -0800`) so the 4-hop trace progresses chronologically over 18 seconds with zero negative deltas.
+  - **`emails/headers/addresses.eml`**: Added RFC 5322 trailing timestamps (`07:28:01 -0400`, `07:28:03 -0400`) to both `Received` headers so delivery reports compute a realistic 3-second total delivery time.
+  - **`emails/multipart/amp_html.eml`, `emails/reports/delivery_status_bounce.eml`, `emails/multipart/forwarded_email.eml`, & `emails/multipart/multipart_8bit_html.eml`**: Spaced same-second (`0s`) `Received` / `X-Received` hops (and embedded `message/rfc822` hops in `delivery_status_bounce.eml`) so every hop has at least 1 second of elapsed transit time.
+  - **`emails/formats/mailbox_archive.mbx` & `emails/formats/unix_mailbox.mbox`**: Corrected day-of-week labels (`Mon` -> `Tue` for `01 Dec 2026`, `Tue` -> `Wed` for `02 Dec 2026`) on `From ` envelopes, `Received`, and `Date` headers.
+
+### Added
+- **Validator `Received` Timestamp Checks (`scripts/validate.js`)**: Added zero-dependency validation ensuring every `Received` / `X-Received` header includes a parseable RFC 5322 timestamp and progresses chronologically without negative hop deltas ([#6](https://github.com/mariozaizar/emails/pull/6)).
+
 ## [1.3.0] - 2026-12-09
 
 ### Added
@@ -39,7 +51,8 @@ Initial versioned release of `mariozaizar/emails` as a centralized, sanitized em
 ### Removed
 - Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
 
-[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/mariozaizar/emails/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/mariozaizar/emails/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/mariozaizar/emails/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mariozaizar/emails/compare/v1.0.0...v1.1.0
