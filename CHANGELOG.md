@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-09
+
+### Added
+- **Forwarded Email Fixture (`emails/multipart/forwarded_email.eml`)**: Added a realistic `multipart/alternative` forwarded (`Fwd:`) email fixture with added forwarder commentary above the inline forwarded message in both Quoted-Printable UTF-8 `text/plain` and `text/html` parts, including `References`, `In-Reply-To`, `DKIM-Signature`, `Authentication-Results`, and `Received` headers.
+
 ## [1.2.0] - 2026-12-05
 
 ### Added
@@ -34,7 +39,8 @@ Initial versioned release of `mariozaizar/emails` as a centralized, sanitized em
 ### Removed
 - Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
 
-[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/mariozaizar/emails/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/mariozaizar/emails/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/mariozaizar/emails/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/mariozaizar/emails/releases/tag/v1.0.0

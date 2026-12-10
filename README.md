@@ -5,7 +5,7 @@
 
 Centralized, sanitized `.eml` email fixtures by [@mariozaizar](https://about.me/mariozaizar), maintained as a single source of truth for email syntax highlighters, parsers, and tooling.
 
-All 32 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
+All 33 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
 
 ## Consumers
 
@@ -25,7 +25,7 @@ emails/
 ├── encodings/    # Base64, Quoted-Printable, RFC 2047 encoded-words, and non-UTF-8 charsets (windows-1251, etc.)
 ├── formats/      # Additional email & mailbox formats (.msg, .mbx, .mbox, .mboxz)
 ├── headers/      # IPv4/IPv6 addresses, Received chains, and folded headers
-├── multipart/    # Multipart alternative/mixed/related, nested boundaries, 7bit/8bit, and AMP HTML
+├── multipart/    # Multipart alternative/mixed/related, nested boundaries, forwarded emails, 7bit/8bit, and AMP HTML
 └── reports/      # Delivery Status Notifications (multipart/report bounces)
 ```
 
