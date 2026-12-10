@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.3.0] - 2026-12-09
 
 ### Added
-- **Forwarded Email Fixture (`emails/multipart/forwarded_email.eml`)**: Added a realistic `multipart/alternative` forwarded (`Fwd:`) email fixture with added forwarder commentary above the inline forwarded message in both Quoted-Printable UTF-8 `text/plain` and `text/html` parts, including `References`, `In-Reply-To`, `DKIM-Signature`, `Authentication-Results`, and `Received` headers.
+- **Forwarded Email Fixture (`emails/multipart/forwarded_email.eml`)**: Added a realistic `multipart/alternative` forwarded (`Fwd:`) email fixture with added forwarder commentary above the inline forwarded message in both Quoted-Printable UTF-8 `text/plain` and `text/html` parts, including `References`, `In-Reply-To`, `DKIM-Signature`, `Authentication-Results`, and `Received` headers ([#5](https://github.com/mariozaizar/emails/pull/5)).
 
 ## [1.2.0] - 2026-12-05
 
