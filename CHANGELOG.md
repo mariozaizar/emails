@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **`emails/formats/mailbox_archive.mbx` & `emails/formats/unix_mailbox.mbox`**: Corrected day-of-week labels (`Mon` -> `Tue` for `01 Dec 2026`, `Tue` -> `Wed` for `02 Dec 2026`) on `From ` envelopes, `Received`, and `Date` headers.
 
 ### Added
-- **Validator `Received` Timestamp Checks (`scripts/validate.js`)**: Added zero-dependency validation ensuring every `Received` / `X-Received` header includes a parseable RFC 5322 timestamp and progresses chronologically by at least 1 second per hop ([#6](https://github.com/mariozaizar/emails/pull/6)).
+- **Validator `Received` Timestamp Checks (`scripts/validate.js`)**: Added zero-dependency validation ensuring every `Received` / `X-Received` header includes a parseable RFC 5322 timestamp and progresses chronologically without negative hop deltas ([#6](https://github.com/mariozaizar/emails/pull/6)).
 
 ## [1.3.0] - 2026-12-09
 

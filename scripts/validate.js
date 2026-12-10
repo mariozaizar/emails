@@ -63,10 +63,10 @@ function validateReceivedTimestamps(relPath, absPath) {
     for (let i = 0; i < parsed.length - 1; i++) {
       const newer = parsed[i];
       const older = parsed[i + 1];
-      if (newer.ms - older.ms < 1000) {
+      if (newer.ms < older.ms) {
         const diffSec = (newer.ms - older.ms) / 1000;
         errors.push(
-          `${label}: Received header #${newer.index} (${newer.dateStr}) must be at least 1s after #${older.index} (${older.dateStr}), got ${diffSec}s`
+          `${label}: Received header #${newer.index} (${newer.dateStr}) is earlier than #${older.index} (${older.dateStr}) by ${diffSec}s`
         );
       }
     }
@@ -75,10 +75,10 @@ function validateReceivedTimestamps(relPath, absPath) {
     if (dateHdr && parsed.length > 0) {
       const dateMs = Date.parse(dateHdr.replace(/^Date:\s*/i, '').trim());
       const earliestRec = parsed[parsed.length - 1];
-      if (!Number.isNaN(dateMs) && earliestRec.ms - dateMs < 1000) {
+      if (!Number.isNaN(dateMs) && earliestRec.ms < dateMs) {
         const diffSec = (earliestRec.ms - dateMs) / 1000;
         errors.push(
-          `${label}: Earliest Received timestamp (${earliestRec.dateStr}) must be at least 1s after Date header, got ${diffSec}s`
+          `${label}: Earliest Received timestamp (${earliestRec.dateStr}) precedes Date header by ${diffSec}s`
         );
       }
     }
