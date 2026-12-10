@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "1.3.0",
   "directory": "emails",
   "categories": [
     "attachments",
@@ -114,6 +114,14 @@
       "description": "Email demonstrating a multi-line folded Subject header combining Base64 and Quoted-Printable RFC 2047 encoded-words.",
       "tags": ["single-part", "encoded-words", "folded-headers", "base64", "quoted-printable", "utf-8"],
       "rfcs": ["RFC 2047", "RFC 5322"]
+    },
+    {
+      "id": "forwarded_email",
+      "category": "multipart",
+      "path": "emails/multipart/forwarded_email.eml",
+      "description": "Realistic forwarded (Fwd:) multipart/alternative email with added commentary above an inline forwarded message in both quoted-printable text/plain and text/html parts, complete with threading, DKIM, SPF, DMARC, and Received headers.",
+      "tags": ["multipart", "alternative", "forwarded", "quoted-printable", "html", "threading", "dkim", "spf", "dmarc", "utf-8"],
+      "rfcs": ["RFC 5322", "RFC 2045", "RFC 2046", "RFC 6376"]
     },
     {
       "id": "image_formats",
