@@ -5,7 +5,7 @@
 
 Centralized, sanitized `.eml` email fixtures by [@mariozaizar](https://about.me/mariozaizar), maintained as a single source of truth for email syntax highlighters, parsers, and tooling.
 
-All 33 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
+All 36 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organized by category under [`emails/`](emails/) and indexed with descriptions, tags, categories, and RFC references in [`manifest.json`](manifest.json).
 
 ## Consumers
 

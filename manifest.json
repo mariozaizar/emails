@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "directory": "emails",
   "categories": [
     "attachments",
@@ -82,6 +82,30 @@
       "description": "Delivery status notification (bounce) using multipart/report with message/delivery-status and an embedded message/rfc822 original message.",
       "tags": ["multipart", "report", "bounce", "delivery-status", "message-rfc822", "nested", "dkim", "dmarc"],
       "rfcs": ["RFC 3464", "RFC 6522", "RFC 5322"]
+    },
+    {
+      "id": "delivery_status_delayed",
+      "category": "reports",
+      "path": "emails/reports/delivery_status_delayed.eml",
+      "description": "Soft bounce / delivery delay warning DSN (Action: delayed, Status: 4.4.1, Will-Retry-Until) using multipart/report with message/delivery-status and text/rfc822-headers.",
+      "tags": ["multipart", "report", "soft-bounce", "delayed", "delivery-status", "rfc822-headers"],
+      "rfcs": ["RFC 3464", "RFC 6522", "RFC 5322", "RFC 3463"]
+    },
+    {
+      "id": "delivery_status_multi_recipient",
+      "category": "reports",
+      "path": "emails/reports/delivery_status_multi_recipient.eml",
+      "description": "Multi-recipient Postfix/MTA delivery status notification combining failed (5.1.1), delayed (4.4.1 with Will-Retry-Until), and relayed (2.0.0) per-recipient blocks with Original-Envelope-Id, Original-Recipient, Final-Log-ID, and text/rfc822-headers.",
+      "tags": ["multipart", "report", "bounce", "delivery-status", "multi-recipient", "delayed", "relayed", "rfc822-headers", "postfix"],
+      "rfcs": ["RFC 3464", "RFC 6522", "RFC 5322", "RFC 3463"]
+    },
+    {
+      "id": "delivery_status_policy_reject",
+      "category": "reports",
+      "path": "emails/reports/delivery_status_policy_reject.eml",
+      "description": "Hard bounce DSN covering DMARC/authentication policy rejection (5.7.26) and mailbox quota exceeded (5.2.2) with multipart/alternative human-readable notice, IPv6 Remote-MTA, DKIM/SPF/DMARC headers, and embedded message/rfc822 original message.",
+      "tags": ["multipart", "report", "bounce", "delivery-status", "policy-reject", "dmarc", "quota", "message-rfc822", "ipv6"],
+      "rfcs": ["RFC 3464", "RFC 6522", "RFC 5322", "RFC 3463", "RFC 7489"]
     },
     {
       "id": "encoded_words_charsets",

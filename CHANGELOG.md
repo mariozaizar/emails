@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-10
+
+### Added
+- **Multi-Recipient Postfix DSN Fixture (`emails/reports/delivery_status_multi_recipient.eml`)**: Added a `multipart/report` (`report-type=delivery-status`) bounce fixture with three per-recipient blocks covering `failed` (`5.1.1`), `delayed` (`4.4.1` with `Will-Retry-Until`), and `relayed` (`2.0.0`) actions, full RFC 3464 fields (`Original-Envelope-Id`, `Received-From-MTA`, `Original-Recipient`, `Final-Log-ID`), and `text/rfc822-headers` ([#7](https://github.com/mariozaizar/emails/pull/7)).
+- **Soft Bounce / Delivery Delay Fixture (`emails/reports/delivery_status_delayed.eml`)**: Added a transient delivery delay warning DSN (`Action: delayed`, `Status: 4.4.1`, `Will-Retry-Until`) with `message/delivery-status` and `text/rfc822-headers` ([#7](https://github.com/mariozaizar/emails/pull/7)).
+- **Policy & Quota Rejection DSN Fixture (`emails/reports/delivery_status_policy_reject.eml`)**: Added a hard bounce DSN covering DMARC/authentication policy rejection (`5.7.26`) and mailbox quota exceeded (`5.2.2`), with a `multipart/alternative` notice, IPv6 `Remote-MTA`, `DKIM-Signature`/`Authentication-Results`, and an embedded `message/rfc822` original message ([#7](https://github.com/mariozaizar/emails/pull/7)).
+
 ## [2.0.0] - 2026-12-10
 
 ### Changed
@@ -51,7 +58,8 @@ Initial versioned release of `mariozaizar/emails` as a centralized, sanitized em
 ### Removed
 - Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
 
-[Unreleased]: https://github.com/mariozaizar/emails/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/mariozaizar/emails/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mariozaizar/emails/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/mariozaizar/emails/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/mariozaizar/emails/compare/v1.1.0...v1.2.0
