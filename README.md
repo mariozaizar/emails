@@ -1,6 +1,3 @@
-[![GitHub issues](https://img.shields.io/github/issues/mariozaizar/emails.svg)](https://github.com/mariozaizar/emails/issues)
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/mariozaizar/emails/master/LICENSE.md)
-
 # Emails
 
 Centralized, sanitized `.eml` email fixtures by [@mariozaizar](https://about.me/mariozaizar), maintained as a single source of truth for email syntax highlighters, parsers, and tooling.
@@ -9,12 +6,12 @@ All 36 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organi
 
 ## Consumers
 
-This fixture corpus is shared across the following email syntax packages (and designed to support additional editors and parsers in the future):
-
-- [**zed-email**](https://github.com/mariozaizar/zed-email) — Email (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) Tree-sitter grammar and extension for Zed.
-- [**email.sublime-syntax**](https://github.com/mariozaizar/email.sublime-syntax) — Email (`.eml`) syntax highlighting and inspection toolkit for Sublime Text 4 and `bat`.
-- [**eml-tmLanguage**](https://github.com/mariozaizar/eml-tmLanguage) — TextMate grammar (`.tmLanguage`) for `.eml` files (Sublime Text, TextMate, VS Code, and compatible editors).
-- [**language-eml**](https://github.com/mariozaizar/language-eml) — Email (`.eml`) language grammar and viewer package for Pulsar / Atom.
+- [email-language-server](https://github.com/mariozaizar/email-language-server)
+- [tree-sitter-email](https://github.com/mariozaizar/tree-sitter-email)
+- [vscode-email](https://github.com/mariozaizar/vscode-email)
+- [email.sublime-syntax](https://github.com/mariozaizar/email.sublime-syntax)
+- [eml-tmLanguage](https://github.com/mariozaizar/eml-tmLanguage)
+- [language-eml](https://github.com/mariozaizar/language-eml)
 
 ## Directory Structure
 
