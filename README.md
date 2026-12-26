@@ -1,6 +1,3 @@
-[![GitHub issues](https://img.shields.io/github/issues/mariozaizar/emails.svg)](https://github.com/mariozaizar/emails/issues)
-[![GitHub license](https://img.shields.io/badge/license-MIT-blue.svg)](https://raw.githubusercontent.com/mariozaizar/emails/master/LICENSE.md)
-
 # Emails
 
 Centralized, sanitized `.eml` email fixtures by [@mariozaizar](https://about.me/mariozaizar), maintained as a single source of truth for email syntax highlighters, parsers, and tooling.
