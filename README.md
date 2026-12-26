@@ -6,12 +6,14 @@ All 36 raw email fixtures (`.eml`, `.msg`, `.mbx`, `.mbox`, `.mboxz`) are organi
 
 ## Consumers
 
-This fixture corpus is shared across the following email syntax packages (and designed to support additional editors and parsers in the future):
+This fixture corpus is shared across the following email packages (and designed to support additional editors and parsers in the future):
 
-- [**zed-email**](https://github.com/mariozaizar/zed-email) — Email (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) Tree-sitter grammar and extension for Zed.
-- [**email.sublime-syntax**](https://github.com/mariozaizar/email.sublime-syntax) — Email (`.eml`) syntax highlighting and inspection toolkit for Sublime Text 4 and `bat`.
-- [**eml-tmLanguage**](https://github.com/mariozaizar/eml-tmLanguage) — TextMate grammar (`.tmLanguage`) for `.eml` files (Sublime Text, TextMate, VS Code, and compatible editors).
-- [**language-eml**](https://github.com/mariozaizar/language-eml) — Email (`.eml`) language grammar and viewer package for Pulsar / Atom.
+- [**email-language-server**](https://github.com/mariozaizar/email-language-server): Editor-agnostic LSP and MCP server for raw email files.
+- [**tree-sitter-email**](https://github.com/mariozaizar/tree-sitter-email): Linear-time Tree-sitter grammar and Wasm-compatible C external scanner for email files.
+- [**vscode-email**](https://github.com/mariozaizar/vscode-email): Email (`.eml`, `.mbox`, `.mbx`, `.mboxz`, `.msg`) extension for Visual Studio Code and Open VSX.
+- [**email.sublime-syntax**](https://github.com/mariozaizar/email.sublime-syntax): Email (`.eml`) syntax highlighting and inspection package for Sublime Text 4 and `bat`.
+- [**eml-tmLanguage**](https://github.com/mariozaizar/eml-tmLanguage): TextMate grammar (`.tmLanguage`) for `.eml` files (Sublime Text 3 and TextMate 2).
+- [**language-eml**](https://github.com/mariozaizar/language-eml): Email (`.eml`) language grammar and viewer package for Pulsar and Atom.
 
 ## Directory Structure
 
