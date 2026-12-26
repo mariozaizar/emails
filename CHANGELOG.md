@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **`emails/attachments/structured_data_attachments.eml`**: Upgraded `badge.svg` from `16×16` to `48×48`.
   - **`emails/basic/non_multipart_image.eml`**: Replaced `red-dot.png` (`1×1`) with a `48×48` PNG.
   - **`emails/encodings/base64_decode.eml`**: Replaced `sample_logo.png` (`1×1`) with a `48×48` PNG.
+  - **`emails/multipart/basic_multipart.eml`**: Replaced `logo.gif` (`150×35` transparent GIF) with a high-contrast `150×48` `GIF89a` banner.
   - **`emails/multipart/nested_multipart.eml`**: Replaced `logo.png` (`1×1`) with a `48×48` PNG.
 
 ## [2.1.0] - 2026-12-10
