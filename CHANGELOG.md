@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-26
+
+### Changed
+- **Minimum 48×48 Base64 Image Fixtures**: Upgraded all undersized synthetic Base64 image attachments (`1×1`, `2×2`, `16×16`, and `33×65`) to clearly visible `48×48` images so hover previews and rendered attachments are easy to inspect:
+  - **`emails/attachments/image_formats.eml`**: Replaced `sample.png` (`16×16`), `sample.jpg` (`1×1`), `sample.gif` (`16×16`), `sample.webp` (`33×65`), and `sample.bmp` (`2×2`) with `48×48` images.
+  - **`emails/attachments/structured_data_attachments.eml`**: Upgraded `badge.svg` from `16×16` to `48×48`.
+  - **`emails/basic/non_multipart_image.eml`**: Replaced `red-dot.png` (`1×1`) with a `48×48` PNG.
+  - **`emails/encodings/base64_decode.eml`**: Replaced `sample_logo.png` (`1×1`) with a `48×48` PNG.
+  - **`emails/multipart/nested_multipart.eml`**: Replaced `logo.png` (`1×1`) with a `48×48` PNG.
+
 ## [2.1.0] - 2026-12-10
 
 ### Added
@@ -58,7 +68,8 @@ Initial versioned release of `mariozaizar/emails` as a centralized, sanitized em
 ### Removed
 - Removed duplicate, spam, and phishing fixtures superseded by clean synthetic samples.
 
-[Unreleased]: https://github.com/mariozaizar/emails/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/mariozaizar/emails/compare/v3.0.0...HEAD
+[3.0.0]: https://github.com/mariozaizar/emails/compare/v2.1.0...v3.0.0
 [2.1.0]: https://github.com/mariozaizar/emails/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/mariozaizar/emails/compare/v1.3.0...v2.0.0
 [1.3.0]: https://github.com/mariozaizar/emails/compare/v1.2.0...v1.3.0
