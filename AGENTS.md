@@ -58,6 +58,7 @@ node -e "const api = require('./index.js'); console.log(api.fixtures.length, api
 
 ## 4. Pull Request & Contribution Rules
 
+- **AI Contribution Policy**: All AI-assisted contributions must follow [AI_POLICY.md](AI_POLICY.md) (human accountability, local verification, human communication, and no unattended bot submissions).
 - **Branch Protection & Direct Pushes**: AI agents must **never** push commits directly to the default branch (`master` or `main`). All work must be developed on a dedicated feature or topic branch and submitted via a Pull Request.
 - **No Self-Merging**: AI agents must **never** merge Pull Requests into the default branch (`master` or `main`). PR reviews, approvals, and merging are strictly reserved for human maintainers, as merging to `master` automatically triggers `.github/workflows/release.yml` to tag and publish the release.
 - **Changelog & Full Release Preparation**:

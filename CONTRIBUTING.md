@@ -4,6 +4,10 @@ Thank you for your interest in contributing to `mariozaizar/emails`! This reposi
 
 Please note that this project follows the [Contributor Covenant Code of Conduct](CODE_OF_CONDUCT.md). By participating, you are expected to uphold this code.
 
+## AI Contribution Policy
+
+AI-assisted contributions are welcome when backed by human review, local verification, and human communication; unattended automated pull requests are not permitted. See [AI_POLICY.md](AI_POLICY.md) and [AGENTS.md](AGENTS.md) for details.
+
 ## Adding a New `.eml` Fixture
 
 1. **Sanitize all personal data**:
